@@ -1,0 +1,46 @@
+<view class="container">
+  <view class="search-section">
+    <view class="search-box">
+      <input 
+        class="input-box" 
+        placeholder="请输入设备编号 (如 HB100600US)" 
+        model:value="{{deviceCode}}" 
+        confirm-type="search"
+        bindconfirm="searchDevice"
+      />
+      <icon 
+        wx:if="{{deviceCode.length > 0}}" 
+        class="clear-icon" 
+        type="clear" 
+        size="20" 
+        bindtap="clearInput"
+      />
+    </view>
+    <button class="search-btn" type="primary" bindtap="searchDevice">查 询</button>
+  </view>
+
+  <view class="result-area" wx:if="{{deviceInfo}}">
+    <view class="card">
+      <view class="card-title">【设备基础信息】</view>
+      <view class="info-row"><text class="label">设备类型：</text><text class="value">{{deviceInfo.base.cabinetTypeName || '-'}}</text></view>
+      <view class="info-row"><text class="label">设备状态：</text><text class="value {{deviceInfo.base.statusName == '已投放' ? 'status-green' : ''}}">{{deviceInfo.base.statusName || '-'}}</text></view>
+      <view class="info-row"><text class="label">主板编号：</text><text class="value">{{deviceInfo.base.serialNo || '-'}}</text></view>
+      <view class="info-row"><text class="label">当前版本：</text><text class="value">{{deviceInfo.base.currentVersion || '-'}}</text></view>
+      <view class="info-row"><text class="label">添加时间：</text><text class="value">{{deviceInfo.base.createTime || deviceInfo.base.addTime || '-'}}</text></view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">【设备运行信息】</view>
+      <view class="info-row"><text class="label">运行状态：</text><text class="value {{deviceInfo.run.operateStatusName == '正常' ? 'status-green' : 'status-red'}}">{{deviceInfo.run.operateStatusName || '-'}}</text></view>
+      <view class="info-row"><text class="label">网络状态：</text><text class="value {{deviceInfo.run.networkStatusName == '正常' ? 'status-green' : 'status-red'}}">{{deviceInfo.run.networkStatusName || '-'}}</text></view>
+      <view class="info-row"><text class="label">电源状态：</text><text class="value">{{deviceInfo.run.powerStatusName || '-'}}</text></view>
+      <view class="info-row"><text class="label">设备温度：</text><text class="value">{{deviceInfo.run.deviceTemperature || '-'}}</text></view>
+      <view class="info-row"><text class="label">门信号(R1)：</text><text class="value {{deviceInfo.run.doorStatus.R1 === 1 ? 'status-green' : 'status-red'}}">{{deviceInfo.run.doorStatus.R1 === 1 ? '正常' : '异常'}}</text></view>
+      <view class="info-row"><text class="label">锁信号(R1)：</text><text class="value {{deviceInfo.run.lockStatus.R1 === 1 ? 'status-green' : 'status-red'}}">{{deviceInfo.run.lockStatus.R1 === 1 ? '正常' : '异常'}}</text></view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:elif="{{hasSearched && !deviceInfo}}">
+    <text>未查询到该设备的运行数据</text>
+  </view>
+</view>

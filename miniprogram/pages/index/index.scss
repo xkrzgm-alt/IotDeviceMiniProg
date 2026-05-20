@@ -1,0 +1,65 @@
+.container { 
+    padding: 30rpx; 
+    background-color: #f5f5f5; 
+    min-height: 100vh; 
+  }
+  .search-section {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20rpx;
+  }
+  .search-box {
+    position: relative;
+    width: 100%;
+  }
+  .input-box { 
+    border: 1px solid #ddd; 
+    padding: 20rpx 70rpx 20rpx 20rpx; 
+    border-radius: 12rpx; 
+    background: #fff;
+    height: 50rpx;
+    font-size: 30rpx;
+  }
+  .clear-icon {
+    position: absolute;
+    right: 20rpx;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+  }
+  .search-btn {
+    margin-top: 30rpx;
+    width: 100% !important; 
+    border-radius: 12rpx;
+  }
+  .card { 
+    background: #fff; 
+    border-radius: 16rpx; 
+    padding: 30rpx; 
+    margin-top: 30rpx; 
+    box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.03); 
+  }
+  .card-title { 
+    font-size: 32rpx;
+    font-weight: bold; 
+    margin-bottom: 24rpx; 
+    color: #333; 
+    border-bottom: 1px dashed #eee; 
+    padding-bottom: 16rpx;
+  }
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16rpx;
+    font-size: 28rpx;
+  }
+  .info-row .label { color: #666; }
+  .info-row .value { color: #333; font-weight: 500; }
+  .status-green { color: #07C160 !important; } 
+  .status-red { color: #FA5151 !important; }   
+  .empty-state {
+    text-align: center;
+    color: #999;
+    font-size: 28rpx;
+    margin-top: 100rpx;
+  }

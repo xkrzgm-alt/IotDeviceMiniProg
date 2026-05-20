@@ -1,0 +1,6 @@
+<view class="container">
+  <view class="title">IoT 内部管理系统</view>
+  <input class="input-box" placeholder="请输入账号" model:value="{{username}}" />
+  <input class="input-box" placeholder="请输入密码" password="true" model:value="{{password}}" />
+  <button type="primary" bindtap="handleLogin">登 录</button>
+</view>

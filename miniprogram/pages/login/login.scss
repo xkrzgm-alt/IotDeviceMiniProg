@@ -1,0 +1,27 @@
+.container { 
+    padding: 30rpx; 
+    background-color: #f5f5f5; 
+    min-height: 100vh; 
+    display: flex;
+    flex-direction: column;
+  }
+  .title { 
+    font-size: 40rpx; 
+    font-weight: bold; 
+    text-align: center; 
+    margin-bottom: 60rpx; 
+    margin-top: 100rpx;
+    color: #333;
+  }
+  .input-box { 
+    border: 1px solid #ccc; 
+    padding: 20rpx; 
+    border-radius: 10rpx; 
+    margin-bottom: 30rpx; 
+    background: #fff;
+  }
+  button {
+    margin-top: 40rpx;
+    width: 100% !important;
+    border-radius: 10rpx;
+  }
