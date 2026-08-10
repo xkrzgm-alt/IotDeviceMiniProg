@@ -1,25 +1,29 @@
-.container { 
-    padding: 30rpx; 
-    background-color: #f5f5f5; 
-    min-height: 100vh; 
+.container {
+    padding: 30rpx;
+    background-color: #f5f5f5;
+    min-height: 100vh;
   }
+
   .search-section {
     display: flex;
     flex-direction: column;
     margin-bottom: 20rpx;
   }
+
   .search-box {
     position: relative;
     width: 100%;
   }
-  .input-box { 
-    border: 1px solid #ddd; 
-    padding: 20rpx 70rpx 20rpx 20rpx; 
-    border-radius: 12rpx; 
+
+  .input-box {
+    border: 1px solid #ddd;
+    padding: 20rpx 70rpx 20rpx 20rpx;
+    border-radius: 12rpx;
     background: #fff;
     height: 50rpx;
     font-size: 30rpx;
   }
+
   .clear-icon {
     position: absolute;
     right: 20rpx;
@@ -27,39 +31,125 @@
     transform: translateY(-50%);
     z-index: 10;
   }
+
   .search-btn {
     margin-top: 30rpx;
-    width: 100% !important; 
+    width: 100% !important;
     border-radius: 12rpx;
   }
-  .card { 
-    background: #fff; 
-    border-radius: 16rpx; 
-    padding: 30rpx; 
-    margin-top: 30rpx; 
-    box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.03); 
+
+  .card {
+    background: #fff;
+    border-radius: 16rpx;
+    padding: 30rpx;
+    margin-top: 30rpx;
+    box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.03);
   }
-  .card-title { 
+
+  .card-title {
     font-size: 32rpx;
-    font-weight: bold; 
-    margin-bottom: 24rpx; 
-    color: #333; 
-    border-bottom: 1px dashed #eee; 
+    font-weight: bold;
+    margin-bottom: 24rpx;
+    color: #333;
+    border-bottom: 1px dashed #eee;
     padding-bottom: 16rpx;
   }
+
   .info-row {
     display: flex;
     justify-content: space-between;
     margin-bottom: 16rpx;
     font-size: 28rpx;
   }
+
   .info-row .label { color: #666; }
   .info-row .value { color: #333; font-weight: 500; }
-  .status-green { color: #07C160 !important; } 
-  .status-red { color: #FA5151 !important; }   
+
+  // Status colors
+  .status-green { color: #07C160 !important; font-weight: 600; }
+  .status-red { color: #FA5151 !important; font-weight: 600; }
+  .status-amber { color: #E6A23C !important; font-weight: 600; }
+
+  // Signal quality levels
+  .signal-excellent { color: #07C160 !important; font-weight: 600; }
+  .signal-good { color: #1890FF !important; font-weight: 600; }
+  .signal-fair { color: #E6A23C !important; font-weight: 600; }
+  .signal-poor { color: #FA5151 !important; font-weight: 600; }
+  .signal-bad { color: #FA5151 !important; font-weight: 600; }
+  .signal-default { color: #909399; }
+
+  // Signal reference box
+  .signal-reference {
+    margin-top: 20rpx;
+    padding: 16rpx;
+    background: #f0f6ff;
+    border-radius: 8rpx;
+    border-left: 4rpx solid #1890FF;
+  }
+
+  .signal-reference .ref-title {
+    font-size: 24rpx;
+    color: #1890FF;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 6rpx;
+  }
+
+  .signal-reference .ref-text {
+    font-size: 22rpx;
+    color: #999;
+    display: block;
+    margin-top: 4rpx;
+    line-height: 1.5;
+  }
+
+  // Info / error banners
+  .info-banner {
+    background: #E6F7FF;
+    border: 1px solid #91D5FF;
+    border-radius: 8rpx;
+    padding: 16rpx 20rpx;
+    margin-top: 20rpx;
+    font-size: 26rpx;
+    color: #1890FF;
+  }
+
+  .error-banner {
+    background: #FFF2F0;
+    border: 1px solid #FFCCC7;
+    border-radius: 8rpx;
+    padding: 16rpx 20rpx;
+    margin-top: 20rpx;
+    font-size: 26rpx;
+    color: #FA5151;
+  }
+
+  // Empty state
   .empty-state {
     text-align: center;
     color: #999;
     font-size: 28rpx;
     margin-top: 100rpx;
+  }
+
+  // Loading overlay
+  .loading-mask {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+  }
+
+  .loading-content {
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    padding: 30rpx 60rpx;
+    border-radius: 12rpx;
+    font-size: 30rpx;
   }
