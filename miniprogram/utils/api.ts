@@ -103,6 +103,16 @@ export function classifySnr(snr: number | string): SignalLevel {
   return 'poor'
 }
 
+export function classifyCsq(csq: number | string): SignalLevel {
+  const val = typeof csq === 'string' ? parseInt(csq) : csq
+  if (isNaN(val)) return 'default'
+  if (val >= 20) return 'excellent'
+  if (val >= 15) return 'good'
+  if (val >= 12) return 'fair'
+  if (val >= 8) return 'poor'
+  return 'bad'
+}
+
 // ---- Backend API client ----
 
 const BACKEND_BASE = 'https://venderaiot.top/api'
