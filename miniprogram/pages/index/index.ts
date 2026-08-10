@@ -4,6 +4,7 @@ import {
   classifyRsrp,
   classifySnr,
   classifyCsq,
+  getSignalLabel,
   type RouterInfo,
   type SignalInfo,
   type SimInfo,
@@ -22,7 +23,7 @@ Page({
     deviceInfo: null as DeviceInfoDict | null,
     hasSearched: false,
     // Backend query results
-    routerInfo: null as (RouterInfo & { online_status_level?: string; csq_level?: string }) | null,
+    routerInfo: null as (RouterInfo & { online_status_level?: string; csq_level?: string; csq_label?: string }) | null,
     signalInfo: null as (SignalInfo & { rsrp_level?: string; snr_level?: string }) | null,
     simInfo: null as (SimInfo & { sim_status_level?: string; session_active_level?: string }) | null,
     posInfo: null as PosInfo | null,
@@ -146,9 +147,9 @@ Page({
           routerInfo.online_status
         )
         if (routerInfo.signal_quality_csq) {
-          ;(routerInfo as any).csq_level = classifyCsq(
-            routerInfo.signal_quality_csq
-          )
+          const level = classifyCsq(routerInfo.signal_quality_csq)
+          ;(routerInfo as any).csq_level = level
+          ;(routerInfo as any).csq_label = getSignalLabel(level)
         }
       }
       if (signalInfo) {

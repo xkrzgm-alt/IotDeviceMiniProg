@@ -111,7 +111,10 @@
       </view>
       <view class="info-row" wx:if="{{routerInfo.signal_quality_csq}}">
         <text class="label">信号质量(CSQ)：</text>
-        <text class="value signal-{{routerInfo.csq_level || 'default'}}">{{routerInfo.signal_quality_csq}}</text>
+        <text class="value">
+          <text class="signal-{{routerInfo.csq_level || 'default'}}">{{routerInfo.signal_quality_csq}}</text>
+          <text class="signal-badge signal-badge-{{routerInfo.csq_level || 'default'}}" wx:if="{{routerInfo.csq_label}}">{{routerInfo.csq_label}}</text>
+        </text>
       </view>
       <view class="info-row" wx:if="{{routerInfo.network_type}}">
         <text class="label">网络类型：</text>

@@ -113,6 +113,19 @@ export function classifyCsq(csq: number | string): SignalLevel {
   return 'bad'
 }
 
+const SIGNAL_LABELS: Record<SignalLevel, string> = {
+  excellent: '优秀',
+  good: '良好',
+  fair: '一般',
+  poor: '较差',
+  bad: '差',
+  default: '',
+}
+
+export function getSignalLabel(level: SignalLevel): string {
+  return SIGNAL_LABELS[level] || ''
+}
+
 // ---- Backend API client ----
 
 const BACKEND_BASE = 'https://venderaiot.top/api'

@@ -78,6 +78,22 @@
   .signal-bad { color: #FA5151 !important; font-weight: 600; }
   .signal-default { color: #909399; }
 
+  // Signal quality badge
+  .signal-badge {
+    display: inline-block;
+    margin-left: 10rpx;
+    padding: 2rpx 10rpx;
+    border-radius: 6rpx;
+    font-size: 22rpx;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .signal-badge-excellent { background: #E8F8EE; color: #07C160; }
+  .signal-badge-good { background: #E6F0FF; color: #1890FF; }
+  .signal-badge-fair { background: #FFF3E6; color: #E6A23C; }
+  .signal-badge-poor { background: #FFEAEA; color: #FA5151; }
+  .signal-badge-bad { background: #FFEAEA; color: #FA5151; }
+
   // Signal reference box
   .signal-reference {
     margin-top: 20rpx;
