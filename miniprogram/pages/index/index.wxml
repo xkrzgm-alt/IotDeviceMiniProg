@@ -4,7 +4,7 @@
     <view class="search-box">
       <input
         class="input-box"
-        placeholder="请输入设备编号 (如 HB100600US)"
+        placeholder="{{t.deviceCodePlaceholder}}"
         model:value="{{deviceCode}}"
         confirm-type="search"
         bindconfirm="searchDevice"
@@ -21,7 +21,7 @@
     <view class="search-box" style="margin-top: 20rpx;">
       <input
         class="input-box"
-        placeholder="请输入路由器SN (如 RF3022530636134)"
+        placeholder="{{t.routerSNPlaceholder}}"
         model:value="{{routerSN}}"
         confirm-type="search"
         bindconfirm="searchDevice"
@@ -35,8 +35,11 @@
       />
     </view>
 
-    <button class="search-btn" type="primary" bindtap="searchDevice">查 询</button>
+    <button class="search-btn" type="primary" bindtap="searchDevice">{{t.searchBtn}}</button>
   </view>
+
+  <!-- Language switch -->
+  <view class="lang-switch" bindtap="switchLanguage">{{langSwitchLabel}}</view>
 
   <!-- Info / error banners -->
   <view class="info-banner" wx:if="{{infoMessage}}">
@@ -50,147 +53,147 @@
   <view wx:if="{{deviceInfo || routerInfo || signalInfo || simInfo || posInfo}}">
     <!-- Device Basic Info Card (vendera.ai) -->
     <view class="card" wx:if="{{deviceInfo}}">
-      <view class="card-title">【设备基础信息】</view>
-      <view class="info-row"><text class="label">设备编号：</text><text class="value">{{deviceInfo.base.code || '-'}}</text></view>
-      <view class="info-row"><text class="label">设备类型：</text><text class="value">{{deviceInfo.base.cabinetTypeName || '-'}}</text></view>
-      <view class="info-row"><text class="label">设备状态：</text><text class="value {{deviceInfo.base.statusName == '已投放' ? 'status-green' : ''}}">{{deviceInfo.base.statusName || '-'}}</text></view>
-      <view class="info-row"><text class="label">主板编号：</text><text class="value">{{deviceInfo.base.serialNo || '-'}}</text></view>
-      <view class="info-row"><text class="label">当前版本：</text><text class="value">{{deviceInfo.base.currentVersion || '-'}}</text></view>
-      <view class="info-row"><text class="label">升级版本：</text><text class="value">{{deviceInfo.base.version || '-'}}</text></view>
-      <view class="info-row"><text class="label">设备登录时间：</text><text class="value">{{deviceInfo.base.apiLoginTime || '-'}}</text></view>
-      <view class="info-row"><text class="label">MQTT 登录时间：</text><text class="value">{{deviceInfo.base.loginTime || '-'}}</text></view>
-      <view class="info-row"><text class="label">添加时间：</text><text class="value">{{deviceInfo.base.createTime || deviceInfo.base.addTime || '-'}}</text></view>
+      <view class="card-title">{{t.deviceInfoTitle}}</view>
+      <view class="info-row"><text class="label">{{t.deviceCode}}</text><text class="value">{{deviceInfo.base.code || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.deviceType}}</text><text class="value">{{deviceInfo.base.cabinetTypeName || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.deviceStatus}}</text><text class="value {{deviceInfo.base.statusName == '已投放' ? 'status-green' : ''}}">{{deviceInfo.base.statusNameLabel || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.mainboardNo}}</text><text class="value">{{deviceInfo.base.serialNo || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.currentVersion}}</text><text class="value">{{deviceInfo.base.currentVersion || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.upgradeVersion}}</text><text class="value">{{deviceInfo.base.version || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.deviceLoginTime}}</text><text class="value">{{deviceInfo.base.apiLoginTime || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.mqttLoginTime}}</text><text class="value">{{deviceInfo.base.loginTime || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.addTime}}</text><text class="value">{{deviceInfo.base.createTime || deviceInfo.base.addTime || '-'}}</text></view>
     </view>
 
     <!-- Device Operating Info Card (vendera.ai) -->
     <view class="card" wx:if="{{deviceInfo}}">
-      <view class="card-title">【设备运行信息】</view>
-      <view class="info-row"><text class="label">运行状态：</text><text class="value {{deviceInfo.run.operateStatusName == '正常' ? 'status-green' : 'status-red'}}">{{deviceInfo.run.operateStatusName || '-'}}</text></view>
-      <view class="info-row"><text class="label">网络状态：</text><text class="value {{deviceInfo.run.networkStatusName == '正常' ? 'status-green' : 'status-red'}}">{{deviceInfo.run.networkStatusName || '-'}}</text></view>
-      <view class="info-row"><text class="label">电源状态：</text><text class="value {{deviceInfo.run.powerStatusName == '正常' ? 'status-green' : 'status-red'}}">{{deviceInfo.run.powerStatusName || '-'}}</text></view>
-      <view class="info-row"><text class="label">设备温度：</text><text class="value">{{deviceInfo.run.deviceTemperature || '-'}}</text></view>
-      <view class="info-row"><text class="label">门信号(R1)：</text><text class="value {{deviceInfo.run.doorStatus.R1 === 1 ? 'status-green' : 'status-red'}}">{{deviceInfo.run.doorStatus.R1 === 1 ? '正常' : '异常'}}</text></view>
-      <view class="info-row"><text class="label">锁信号(R1)：</text><text class="value {{deviceInfo.run.lockStatus.R1 === 1 ? 'status-green' : 'status-red'}}">{{deviceInfo.run.lockStatus.R1 === 1 ? '正常' : '异常'}}</text></view>
+      <view class="card-title">{{t.runInfoTitle}}</view>
+      <view class="info-row"><text class="label">{{t.runStatus}}</text><text class="value {{deviceInfo.run.operateStatusName == '正常' ? 'status-green' : 'status-red'}}">{{deviceInfo.run.operateStatusNameLabel || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.networkStatus}}</text><text class="value {{deviceInfo.run.networkStatusName == '正常' ? 'status-green' : 'status-red'}}">{{deviceInfo.run.networkStatusNameLabel || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.powerStatus}}</text><text class="value {{deviceInfo.run.powerStatusName == '正常' ? 'status-green' : 'status-red'}}">{{deviceInfo.run.powerStatusNameLabel || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.temperature}}</text><text class="value">{{deviceInfo.run.deviceTemperature || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.doorSignal}}</text><text class="value {{deviceInfo.run.doorStatus.R1 === 1 ? 'status-green' : 'status-red'}}">{{deviceInfo.run.doorLabel}}</text></view>
+      <view class="info-row"><text class="label">{{t.lockSignal}}</text><text class="value {{deviceInfo.run.lockStatus.R1 === 1 ? 'status-green' : 'status-red'}}">{{deviceInfo.run.lockLabel}}</text></view>
       <view class="info-row" wx:if="{{deviceInfo.run.cameraStatus.R1 === 1 || deviceInfo.run.cameraStatus.R1 === 0}}">
-        <text class="label">摄像头(R1)：</text>
-        <text class="value {{deviceInfo.run.cameraStatus.R1 === 1 ? 'status-green' : 'status-red'}}">{{deviceInfo.run.cameraStatus.R1 === 1 ? '正常' : '异常'}}</text>
+        <text class="label">{{t.cameraR1}}</text>
+        <text class="value {{deviceInfo.run.cameraStatus.R1 === 1 ? 'status-green' : 'status-red'}}">{{deviceInfo.run.cameraR1Label}}</text>
       </view>
       <view class="info-row" wx:if="{{deviceInfo.run.cameraStatus.R2 === 1 || deviceInfo.run.cameraStatus.R2 === 0}}">
-        <text class="label">摄像头(R2)：</text>
-        <text class="value {{deviceInfo.run.cameraStatus.R2 === 1 ? 'status-green' : 'status-red'}}">{{deviceInfo.run.cameraStatus.R2 === 1 ? '正常' : '异常'}}</text>
+        <text class="label">{{t.cameraR2}}</text>
+        <text class="value {{deviceInfo.run.cameraStatus.R2 === 1 ? 'status-green' : 'status-red'}}">{{deviceInfo.run.cameraR2Label}}</text>
       </view>
     </view>
 
     <!-- Router Info Card (backend) -->
     <view class="card" wx:if="{{routerInfo}}">
-      <view class="card-title">【路由器信息】{{routerInfo.platform == 'inhand' ? '(InHand)' : routerInfo.platform == 'hongdian' ? '(Hongdian)' : routerInfo.platform == 'jc_module' ? '(4G Module)' : ''}}</view>
-      <view class="info-row"><text class="label">路由器SN：</text><text class="value">{{routerInfo.router_sn || '-'}}</text></view>
+      <view class="card-title">{{t.routerInfoTitle}}{{routerInfo.platform == 'inhand' ? '(InHand)' : routerInfo.platform == 'hongdian' ? '(Hongdian)' : routerInfo.platform == 'jc_module' ? '(4G Module)' : ''}}</view>
+      <view class="info-row"><text class="label">{{t.routerSN}}</text><text class="value">{{routerInfo.router_sn || '-'}}</text></view>
       <view class="info-row">
-        <text class="label">在线状态：</text>
+        <text class="label">{{t.onlineStatus}}</text>
         <text class="value status-{{routerInfo.online_status_level || 'default'}}">{{routerInfo.online_status || '-'}}</text>
       </view>
       <view class="info-row" wx:if="{{routerInfo.last_active_time}}">
-        <text class="label">最后活跃时间：</text>
+        <text class="label">{{t.lastActiveTime}}</text>
         <text class="value">{{routerInfo.last_active_time}}</text>
       </view>
-      <view class="info-row"><text class="label">IMEI：</text><text class="value">{{routerInfo.imei || '-'}}</text></view>
-      <view class="info-row"><text class="label">ICCID：</text><text class="value">{{routerInfo.iccid || '-'}}</text></view>
-      <view class="info-row"><text class="label">设备型号：</text><text class="value">{{routerInfo.device_model || '-'}}</text></view>
-      <view class="info-row"><text class="label">固件版本：</text><text class="value">{{routerInfo.firmware_version || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.imei}}</text><text class="value">{{routerInfo.imei || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.iccid}}</text><text class="value">{{routerInfo.iccid || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.deviceModel}}</text><text class="value">{{routerInfo.device_model || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.firmwareVersion}}</text><text class="value">{{routerInfo.firmware_version || '-'}}</text></view>
       <view class="info-row" wx:if="{{routerInfo.network_latency}}">
-        <text class="label">网络延时：</text>
+        <text class="label">{{t.networkLatency}}</text>
         <text class="value">{{routerInfo.network_latency}}</text>
       </view>
       <view class="info-row" wx:if="{{routerInfo.sim_carrier}}">
-        <text class="label">SIM 运营商：</text>
+        <text class="label">{{t.simCarrier}}</text>
         <text class="value">{{routerInfo.sim_carrier}}</text>
       </view>
       <view class="info-row" wx:if="{{routerInfo.module_serial_no}}">
-        <text class="label">模组序列号：</text>
+        <text class="label">{{t.moduleSerialNo}}</text>
         <text class="value">{{routerInfo.module_serial_no}}</text>
       </view>
       <view class="info-row" wx:if="{{routerInfo.signal_quality_csq}}">
-        <text class="label">信号质量(CSQ)：</text>
+        <text class="label">{{t.signalQualityCsq}}</text>
         <text class="value">
           <text class="signal-{{routerInfo.csq_level || 'default'}}">{{routerInfo.signal_quality_csq}}</text>
           <text class="signal-badge signal-badge-{{routerInfo.csq_level || 'default'}}" wx:if="{{routerInfo.csq_label}}">{{routerInfo.csq_label}}</text>
         </text>
       </view>
       <view class="info-row" wx:if="{{routerInfo.network_type}}">
-        <text class="label">网络类型：</text>
+        <text class="label">{{t.networkType}}</text>
         <text class="value">{{routerInfo.network_type}}</text>
       </view>
     </view>
 
     <!-- 4G Signal Card (backend, InHand only) -->
     <view class="card" wx:if="{{signalInfo}}">
-      <view class="card-title">【4G 信号详情】</view>
-      <view class="info-row"><text class="label">信号时间：</text><text class="value">{{signalInfo.latest_signal_time || '-'}}</text></view>
+      <view class="card-title">{{t.signalInfoTitle}}</view>
+      <view class="info-row"><text class="label">{{t.signalTime}}</text><text class="value">{{signalInfo.latest_signal_time || '-'}}</text></view>
       <view class="info-row">
-        <text class="label">RSRP (dBm)：</text>
+        <text class="label">{{t.rsrp}}</text>
         <text class="value signal-{{signalInfo.rsrp_level || 'default'}}">{{signalInfo.rsrp || '-'}}</text>
       </view>
       <view class="info-row">
-        <text class="label">SNR (dB)：</text>
+        <text class="label">{{t.snr}}</text>
         <text class="value signal-{{signalInfo.snr_level || 'default'}}">{{signalInfo.snr || '-'}}</text>
       </view>
-      <view class="info-row"><text class="label">RSSI (asu)：</text><text class="value">{{signalInfo.rssi || '-'}}</text></view>
-      <view class="info-row"><text class="label">频段：</text><text class="value">{{signalInfo.band || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.rssi}}</text><text class="value">{{signalInfo.rssi || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.band}}</text><text class="value">{{signalInfo.band || '-'}}</text></view>
       <view class="signal-reference">
-        <text class="ref-title">信号参考</text>
-        <text class="ref-text">RSRP: -44~-85dBm 优秀, -85~-95dBm 良好, -95~-105dBm 一般, -105~-115dBm 较差, &lt; -115dBm 差</text>
-        <text class="ref-text">SNR: 10~40dB 优秀, 0~10dB 良好, -10~0dB 一般, &lt; -10dB 差</text>
+        <text class="ref-title">{{t.signalRefTitle}}</text>
+        <text class="ref-text">{{t.rsrpRef}}</text>
+        <text class="ref-text">{{t.snrRef}}</text>
       </view>
     </view>
 
     <!-- SIM Info Card (backend, Hologram) -->
     <view class="card" wx:if="{{simInfo}}">
-      <view class="card-title">【SIM卡信息 (Hologram)】</view>
-      <view class="info-row"><text class="label">设备名称：</text><text class="value">{{simInfo.device_name || '-'}}</text></view>
+      <view class="card-title">{{t.simInfoTitle}}</view>
+      <view class="info-row"><text class="label">{{t.deviceName}}</text><text class="value">{{simInfo.device_name || '-'}}</text></view>
       <view class="info-row">
-        <text class="label">SIM状态：</text>
+        <text class="label">{{t.simStatus}}</text>
         <text class="value status-{{simInfo.sim_status_level || 'default'}}">{{simInfo.sim_status || '-'}}</text>
       </view>
-      <view class="info-row"><text class="label">ICCID：</text><text class="value">{{simInfo.iccid || '-'}}</text></view>
-      <view class="info-row"><text class="label">IMSI：</text><text class="value">{{simInfo.imsi || '-'}}</text></view>
-      <view class="info-row"><text class="label">所属网络：</text><text class="value">{{simInfo.network || '-'}}</text></view>
-      <view class="info-row"><text class="label">数据套餐：</text><text class="value">{{simInfo.data_plan || '-'}}</text></view>
-      <view class="info-row"><text class="label">当月流量：</text><text class="value">{{simInfo.monthly_data_gb || 0}} GB</text></view>
-      <view class="info-row"><text class="label">最后活跃：</text><text class="value">{{simInfo.last_active_time || '-'}}</text></view>
-      <view class="info-row"><text class="label">会话开始：</text><text class="value">{{simInfo.session_start_time || '-'}}</text></view>
-      <view class="info-row"><text class="label">会话结束：</text><text class="value">{{simInfo.session_end_time || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.iccid}}</text><text class="value">{{simInfo.iccid || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.imsi}}</text><text class="value">{{simInfo.imsi || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.network}}</text><text class="value">{{simInfo.network || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.dataPlan}}</text><text class="value">{{simInfo.data_plan || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.monthlyData}}</text><text class="value">{{simInfo.monthly_data_gb || 0}} GB</text></view>
+      <view class="info-row"><text class="label">{{t.lastActive}}</text><text class="value">{{simInfo.last_active_time || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.sessionStart}}</text><text class="value">{{simInfo.session_start_time || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.sessionEnd}}</text><text class="value">{{simInfo.session_end_time || '-'}}</text></view>
       <view class="info-row">
-        <text class="label">会话状态：</text>
+        <text class="label">{{t.sessionStatus}}</text>
         <text class="value status-{{simInfo.session_active_level || 'default'}}">{{simInfo.session_active || '-'}}</text>
       </view>
     </view>
 
     <!-- POS Reader Info Card (backend) -->
     <view class="card" wx:if="{{posInfo}}">
-      <view class="card-title">【POS 收银机信息】</view>
-      <view class="info-row"><text class="label">POS 序列号：</text><text class="value">{{posInfo.pos_sn || '-'}}</text></view>
-      <view class="info-row"><text class="label">POS 型号：</text><text class="value">{{posInfo.pos_type || '-'}}</text></view>
-      <view class="info-row"><text class="label">商户号：</text><text class="value">{{posInfo.merchant_id || '-'}}</text></view>
-      <view class="info-row"><text class="label">应用版本：</text><text class="value">{{posInfo.app_version || '-'}}</text></view>
-      <view class="info-row"><text class="label">关联设备：</text><text class="value">{{posInfo.machine_id || '-'}}</text></view>
-      <view class="info-row"><text class="label">商用状态：</text><text class="value">{{posInfo.commercial_use_status || '-'}}</text></view>
-      <view class="info-row"><text class="label">预授权金额：</text><text class="value">{{posInfo.pre_auth_amount || '-'}}</text></view>
-      <view class="info-row"><text class="label">POS 状态：</text><text class="value">{{posInfo.pos_status || '-'}}</text></view>
-      <view class="info-row"><text class="label">网络状态：</text><text class="value">{{posInfo.pos_net_status || '-'}}</text></view>
-      <view class="info-row"><text class="label">注销状态：</text><text class="value">{{posInfo.cancelled || '-'}}</text></view>
-      <view class="info-row"><text class="label">创建时间：</text><text class="value">{{posInfo.created || '-'}}</text></view>
+      <view class="card-title">{{t.posInfoTitle}}</view>
+      <view class="info-row"><text class="label">{{t.posSerial}}</text><text class="value">{{posInfo.pos_sn || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.posType}}</text><text class="value">{{posInfo.pos_type || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.merchantId}}</text><text class="value">{{posInfo.merchant_id || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.appVersion}}</text><text class="value">{{posInfo.app_version || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.linkedDevice}}</text><text class="value">{{posInfo.machine_id || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.commercialStatus}}</text><text class="value">{{posInfo.commercial_use_status || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.preAuthAmount}}</text><text class="value">{{posInfo.pre_auth_amount || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.posStatus}}</text><text class="value">{{posInfo.pos_status || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.posNetStatus}}</text><text class="value">{{posInfo.pos_net_status || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.cancelledStatus}}</text><text class="value">{{posInfo.cancelled || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.createdTime}}</text><text class="value">{{posInfo.created || '-'}}</text></view>
     </view>
   </view>
 
   <!-- Empty state when searched but nothing found -->
   <view class="empty-state" wx:elif="{{hasSearched && !deviceInfo && !routerInfo && !signalInfo && !simInfo && !posInfo}}">
-    <text>未查询到任何设备数据</text>
+    <text>{{t.emptyState}}</text>
   </view>
 
   <!-- Loading overlay -->
   <view class="loading-mask" wx:if="{{isLoading}}">
     <view class="loading-content">
-      <text>查询中...</text>
+      <text>{{t.loading}}</text>
     </view>
   </view>
 </view>

@@ -4,12 +4,22 @@ import {
   classifyRsrp,
   classifySnr,
   classifyCsq,
-  getSignalLabel,
   type RouterInfo,
   type SignalInfo,
   type SimInfo,
   type PosInfo,
+  type SignalLevel,
 } from '../../utils/api'
+import {
+  getLocale,
+  setLocale,
+  getDict,
+  t,
+  signalLabel,
+  translateStatus,
+  statusWord,
+  type Locale,
+} from '../../utils/i18n'
 
 interface DeviceInfoDict {
   base: any
@@ -30,13 +40,59 @@ Page({
     isLoading: false,
     errorMessage: '',
     infoMessage: '',
+    t: {} as Record<string, string>,
+    locale: 'en' as Locale,
+    langSwitchLabel: '中文',
   },
 
   onLoad() {
+    this.applyLocale()
     const token = wx.getStorageSync('octopus_token')
     if (!token) {
       wx.redirectTo({ url: '/pages/login/login' })
     }
+  },
+
+  applyLocale() {
+    const locale = getLocale()
+    this.setData({
+      t: getDict(),
+      locale,
+      langSwitchLabel: locale === 'en' ? '中文' : 'EN',
+    })
+    wx.setNavigationBarTitle({ title: t('navTitle') })
+    this.applyLocalizedFields()
+  },
+
+  applyLocalizedFields() {
+    const { deviceInfo, routerInfo } = this.data
+    const patch: Record<string, any> = {}
+
+    if (deviceInfo) {
+      const base = deviceInfo.base || {}
+      const run = deviceInfo.run || {}
+      patch['deviceInfo.base.statusNameLabel'] = translateStatus(base.statusName)
+      patch['deviceInfo.run.operateStatusNameLabel'] = translateStatus(run.operateStatusName)
+      patch['deviceInfo.run.networkStatusNameLabel'] = translateStatus(run.networkStatusName)
+      patch['deviceInfo.run.powerStatusNameLabel'] = translateStatus(run.powerStatusName)
+      patch['deviceInfo.run.doorLabel'] = statusWord(run.doorStatus?.R1 === 1)
+      patch['deviceInfo.run.lockLabel'] = statusWord(run.lockStatus?.R1 === 1)
+      patch['deviceInfo.run.cameraR1Label'] = statusWord(run.cameraStatus?.R1 === 1)
+      patch['deviceInfo.run.cameraR2Label'] = statusWord(run.cameraStatus?.R2 === 1)
+    }
+
+    if (routerInfo && (routerInfo as any).csq_level) {
+      patch['routerInfo.csq_label'] = signalLabel((routerInfo as any).csq_level as SignalLevel)
+    }
+
+    if (Object.keys(patch).length) {
+      this.setData(patch)
+    }
+  },
+
+  switchLanguage() {
+    setLocale(getLocale() === 'en' ? 'zh' : 'en')
+    this.applyLocale()
   },
 
   clearInput() {
@@ -77,11 +133,11 @@ Page({
         success: (res: any) => {
           if (res.statusCode === 401 || res.data.code === '401') {
             wx.removeStorageSync('octopus_token')
-            wx.showToast({ title: '登录已过期', icon: 'none' })
+            wx.showToast({ title: t('toastLoginExpired'), icon: 'none' })
             setTimeout(() => {
               wx.redirectTo({ url: '/pages/login/login' })
             }, 1500)
-            reject('Token 过期')
+            reject('Token expired')
           } else {
             resolve(res.data)
           }
@@ -125,6 +181,7 @@ Page({
           run: runData.data,
         },
       })
+      this.applyLocalizedFields()
     }
   },
 
@@ -149,7 +206,7 @@ Page({
         if (routerInfo.signal_quality_csq) {
           const level = classifyCsq(routerInfo.signal_quality_csq)
           ;(routerInfo as any).csq_level = level
-          ;(routerInfo as any).csq_label = getSignalLabel(level)
+          ;(routerInfo as any).csq_label = signalLabel(level)
         }
       }
       if (signalInfo) {
@@ -173,7 +230,7 @@ Page({
       return res.device_id
     } catch (err) {
       console.error('Backend query failed:', err)
-      this.setData({ errorMessage: '后端查询服务不可用，路由器/SIM 信息未能获取' })
+      this.setData({ errorMessage: t('errorBackendUnavailable') })
       return null
     }
   },
@@ -185,7 +242,7 @@ Page({
     const routerSN = this.data.routerSN.trim()
 
     if (!deviceCode && !routerSN) {
-      wx.showToast({ title: '请输入设备编号或路由器SN', icon: 'none' })
+      wx.showToast({ title: t('toastEnterQuery'), icon: 'none' })
       return
     }
 
@@ -201,13 +258,13 @@ Page({
       infoMessage: '',
     })
 
-    wx.showLoading({ title: '查询中...' })
+    wx.showLoading({ title: t('loading') })
 
     // Launch vendera.ai (direct) and backend queries in parallel
     const venderaPromise = deviceCode
       ? this.venderaDirectQuery(deviceCode).catch((err) => {
           if (err.message === 'DEVICE_NOT_FOUND') {
-            wx.showToast({ title: '未找到该设备', icon: 'error' })
+            wx.showToast({ title: t('toastNotFound'), icon: 'error' })
           }
           return undefined
         })
@@ -229,7 +286,7 @@ Page({
         await this.venderaDirectQuery(resolvedDeviceId)
       } catch (err: any) {
         if (err.message !== 'DEVICE_NOT_FOUND') {
-          this.setData({ infoMessage: '设备信息获取失败' })
+          this.setData({ infoMessage: t('infoDeviceFailed') })
         }
       }
     }

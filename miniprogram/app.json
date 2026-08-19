@@ -6,7 +6,7 @@
     "window": {
       "backgroundTextStyle": "light",
       "navigationBarBackgroundColor": "#ffffff",
-      "navigationBarTitleText": "IoT 内部管理系统",
+      "navigationBarTitleText": "IoT Internal Management System",
       "navigationBarTextStyle": "black"
     },
     "style": "v2",
