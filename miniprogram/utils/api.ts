@@ -69,14 +69,23 @@ export type StatusLevel = 'green' | 'red' | 'amber' | 'default'
 export function getStatusLevel(value: string | undefined | null): StatusLevel {
   if (!value) return 'default'
   const v = value.toLowerCase().trim()
-  // red patterns
-  if (/^(offline|abnormal|disconnected|inactive|stopped|never connected|abnormal\/disconnected)$/.test(v)) return 'red'
-  if (v.startsWith('[offline]')) return 'red'
-  // green patterns
-  if (/^(online|normal|connected|running|active)$/.test(v)) return 'green'
-  if (v.startsWith('[online]')) return 'green'
-  // amber patterns
-  if (/^(unknown|not found|-.--)$/.test(v)) return 'amber'
+  if (!v || v === '-') return 'default'
+
+  // Negative statuses (checked first so "inactive"/"deactivated" don't fall through to "active")
+  if (/(offline|disconnected|abnormal|inactive|stopped|deactivated|suspended|expired|blocked|cancelled|canceled|disabled|error|no signal|never connected|异常|离线|未连接|已停止|注销|已注销)/.test(v)) {
+    return 'red'
+  }
+
+  // Not-yet / warning states (checked before green so "pending"/"not activated" don't match "active")
+  if (/(paused|pending|on hold|not activated|not active|unknown|not found|-.--|未知|未找到|待激活|未激活|待处理|未投放)/.test(v)) {
+    return 'amber'
+  }
+
+  // Positive statuses
+  if (/(online|normal|connected|running|\bactive\b|\blive\b|activated|deployed|enabled|ready|has signal|正常|在线|已连接|运行|已激活|已投放|已启用)/.test(v)) {
+    return 'green'
+  }
+
   return 'default'
 }
 
@@ -92,15 +101,6 @@ export function classifyRsrp(rsrp: number | string): SignalLevel {
   if (val >= -105) return 'fair'
   if (val >= -115) return 'poor'
   return 'bad'
-}
-
-export function classifySnr(snr: number | string): SignalLevel {
-  const val = typeof snr === 'string' ? parseFloat(snr) : snr
-  if (isNaN(val)) return 'default'
-  if (val >= 10) return 'excellent'
-  if (val >= 0) return 'good'
-  if (val >= -10) return 'fair'
-  return 'poor'
 }
 
 export function classifyCsq(csq: number | string): SignalLevel {

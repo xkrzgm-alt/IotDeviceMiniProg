@@ -2,7 +2,6 @@ import {
   queryBackend,
   getStatusLevel,
   classifyRsrp,
-  classifySnr,
   classifyCsq,
   type RouterInfo,
   type SignalInfo,
@@ -34,9 +33,9 @@ Page({
     hasSearched: false,
     // Backend query results
     routerInfo: null as (RouterInfo & { online_status_level?: string; csq_level?: string; csq_label?: string }) | null,
-    signalInfo: null as (SignalInfo & { rsrp_level?: string; snr_level?: string }) | null,
+    signalInfo: null as (SignalInfo & { rsrp_level?: string; rsrp_label?: string }) | null,
     simInfo: null as (SimInfo & { sim_status_level?: string; session_active_level?: string }) | null,
-    posInfo: null as PosInfo | null,
+    posInfo: null as (PosInfo & { pos_status_level?: string }) | null,
     isLoading: false,
     errorMessage: '',
     infoMessage: '',
@@ -197,6 +196,7 @@ Page({
       let routerInfo = res.router_info
       let signalInfo = res.signal_info
       let simInfo = res.sim_info
+      let posInfo = res.pos_info
 
       // Pre-compute status CSS classes
       if (routerInfo) {
@@ -210,8 +210,9 @@ Page({
         }
       }
       if (signalInfo) {
-        ;(signalInfo as any).rsrp_level = classifyRsrp(signalInfo.rsrp)
-        ;(signalInfo as any).snr_level = classifySnr(signalInfo.snr)
+        const level = classifyRsrp(signalInfo.rsrp)
+        ;(signalInfo as any).rsrp_level = level
+        ;(signalInfo as any).rsrp_label = signalLabel(level)
       }
       if (simInfo) {
         ;(simInfo as any).sim_status_level = getStatusLevel(simInfo.sim_status)
@@ -219,12 +220,15 @@ Page({
           simInfo.session_active
         )
       }
+      if (posInfo) {
+        ;(posInfo as any).pos_status_level = getStatusLevel(posInfo.pos_status)
+      }
 
       this.setData({
         routerInfo: routerInfo as any,
         signalInfo: signalInfo as any,
         simInfo: simInfo as any,
-        posInfo: res.pos_info,
+        posInfo: posInfo as any,
       })
 
       return res.device_id

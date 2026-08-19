@@ -52,10 +52,6 @@ const en = {
   snr: 'SNR (dB)',
   rssi: 'RSSI (asu)',
   band: 'Band',
-  signalRefTitle: 'Signal Reference',
-  rsrpRef:
-    'RSRP: -44~-85dBm Excellent, -85~-95dBm Good, -95~-105dBm Fair, -105~-115dBm Poor, < -115dBm Bad',
-  snrRef: 'SNR: 10~40dB Excellent, 0~10dB Good, -10~0dB Fair, < -10dB Bad',
   simInfoTitle: 'SIM Card Info (Hologram)',
   deviceName: 'Device Name',
   simStatus: 'SIM Status',
@@ -142,10 +138,6 @@ const zh: Record<keyof typeof en, string> = {
   snr: 'SNR (dB)',
   rssi: 'RSSI (asu)',
   band: '频段',
-  signalRefTitle: '信号参考',
-  rsrpRef:
-    'RSRP: -44~-85dBm 优秀, -85~-95dBm 良好, -95~-105dBm 一般, -105~-115dBm 较差, < -115dBm 差',
-  snrRef: 'SNR: 10~40dB 优秀, 0~10dB 良好, -10~0dB 一般, < -10dB 差',
   simInfoTitle: '【SIM卡信息 (Hologram)】',
   deviceName: '设备名称',
   simStatus: 'SIM状态',

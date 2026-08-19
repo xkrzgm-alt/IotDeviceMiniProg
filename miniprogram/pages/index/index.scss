@@ -104,31 +104,6 @@
   .signal-badge-poor { background: #FFEAEA; color: #FA5151; }
   .signal-badge-bad { background: #FFEAEA; color: #FA5151; }
 
-  // Signal reference box
-  .signal-reference {
-    margin-top: 20rpx;
-    padding: 16rpx;
-    background: #f0f6ff;
-    border-radius: 8rpx;
-    border-left: 4rpx solid #1890FF;
-  }
-
-  .signal-reference .ref-title {
-    font-size: 24rpx;
-    color: #1890FF;
-    font-weight: bold;
-    display: block;
-    margin-bottom: 6rpx;
-  }
-
-  .signal-reference .ref-text {
-    font-size: 22rpx;
-    color: #999;
-    display: block;
-    margin-top: 4rpx;
-    line-height: 1.5;
-  }
-
   // Info / error banners
   .info-banner {
     background: #E6F7FF;

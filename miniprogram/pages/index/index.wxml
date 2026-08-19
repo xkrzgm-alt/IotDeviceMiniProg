@@ -131,19 +131,14 @@
       <view class="info-row"><text class="label">{{t.signalTime}}</text><text class="value">{{signalInfo.latest_signal_time || '-'}}</text></view>
       <view class="info-row">
         <text class="label">{{t.rsrp}}</text>
-        <text class="value signal-{{signalInfo.rsrp_level || 'default'}}">{{signalInfo.rsrp || '-'}}</text>
+        <text class="value">
+          <text class="signal-{{signalInfo.rsrp_level || 'default'}}">{{signalInfo.rsrp || '-'}}</text>
+          <text class="signal-badge signal-badge-{{signalInfo.rsrp_level || 'default'}}" wx:if="{{signalInfo.rsrp_label}}">{{signalInfo.rsrp_label}}</text>
+        </text>
       </view>
-      <view class="info-row">
-        <text class="label">{{t.snr}}</text>
-        <text class="value signal-{{signalInfo.snr_level || 'default'}}">{{signalInfo.snr || '-'}}</text>
-      </view>
+      <view class="info-row"><text class="label">{{t.snr}}</text><text class="value">{{signalInfo.snr || '-'}}</text></view>
       <view class="info-row"><text class="label">{{t.rssi}}</text><text class="value">{{signalInfo.rssi || '-'}}</text></view>
       <view class="info-row"><text class="label">{{t.band}}</text><text class="value">{{signalInfo.band || '-'}}</text></view>
-      <view class="signal-reference">
-        <text class="ref-title">{{t.signalRefTitle}}</text>
-        <text class="ref-text">{{t.rsrpRef}}</text>
-        <text class="ref-text">{{t.snrRef}}</text>
-      </view>
     </view>
 
     <!-- SIM Info Card (backend, Hologram) -->
@@ -178,7 +173,7 @@
       <view class="info-row"><text class="label">{{t.linkedDevice}}</text><text class="value">{{posInfo.machine_id || '-'}}</text></view>
       <view class="info-row"><text class="label">{{t.commercialStatus}}</text><text class="value">{{posInfo.commercial_use_status || '-'}}</text></view>
       <view class="info-row"><text class="label">{{t.preAuthAmount}}</text><text class="value">{{posInfo.pre_auth_amount || '-'}}</text></view>
-      <view class="info-row"><text class="label">{{t.posStatus}}</text><text class="value">{{posInfo.pos_status || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.posStatus}}</text><text class="value status-{{posInfo.pos_status_level || 'default'}}">{{posInfo.pos_status || '-'}}</text></view>
       <view class="info-row"><text class="label">{{t.posNetStatus}}</text><text class="value">{{posInfo.pos_net_status || '-'}}</text></view>
       <view class="info-row"><text class="label">{{t.cancelledStatus}}</text><text class="value">{{posInfo.cancelled || '-'}}</text></view>
       <view class="info-row"><text class="label">{{t.createdTime}}</text><text class="value">{{posInfo.created || '-'}}</text></view>
