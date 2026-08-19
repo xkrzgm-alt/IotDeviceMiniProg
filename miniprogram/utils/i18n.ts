@@ -5,7 +5,7 @@ export type Locale = 'en' | 'zh'
 const STORAGE_KEY = 'app_locale'
 
 const en = {
-  appTitle: 'IoT Internal Management System',
+  appTitle: 'IoT Device Search Tool',
   loginTitle: 'System Login',
   navTitle: 'Device Status Query',
   usernamePlaceholder: 'Enter username',
@@ -91,7 +91,7 @@ const en = {
 }
 
 const zh: Record<keyof typeof en, string> = {
-  appTitle: 'IoT 内部管理系统',
+  appTitle: 'IoT 设备查询工具',
   loginTitle: '系统登录',
   navTitle: '设备状态查询',
   usernamePlaceholder: '请输入账号',
