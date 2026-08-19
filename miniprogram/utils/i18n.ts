@@ -188,7 +188,8 @@ export function setLocale(locale: Locale): void {
 }
 
 export function t(key: keyof typeof en): string {
-  return dicts[getLocale()][key] ?? String(key)
+  const v = dicts[getLocale()][key]
+  return v !== undefined ? v : String(key)
 }
 
 export function getDict(): Record<string, string> {
@@ -205,7 +206,7 @@ const SIGNAL_LABELS: Record<SignalLevel, { en: string; zh: string }> = {
 }
 
 export function signalLabel(level: SignalLevel): string {
-  return SIGNAL_LABELS[level][getLocale()] ?? ''
+  return SIGNAL_LABELS[level][getLocale()]
 }
 
 const STATUS_TRANSLATIONS: Record<string, string> = {
@@ -220,7 +221,8 @@ const STATUS_TRANSLATIONS: Record<string, string> = {
 export function translateStatus(value: string | null | undefined): string {
   if (!value) return ''
   if (getLocale() === 'zh') return value
-  return STATUS_TRANSLATIONS[value] ?? value
+  const translated = STATUS_TRANSLATIONS[value]
+  return translated !== undefined ? translated : value
 }
 
 export function statusWord(ok: boolean): string {

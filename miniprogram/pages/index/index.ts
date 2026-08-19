@@ -74,10 +74,10 @@ Page({
       patch['deviceInfo.run.operateStatusNameLabel'] = translateStatus(run.operateStatusName)
       patch['deviceInfo.run.networkStatusNameLabel'] = translateStatus(run.networkStatusName)
       patch['deviceInfo.run.powerStatusNameLabel'] = translateStatus(run.powerStatusName)
-      patch['deviceInfo.run.doorLabel'] = statusWord(run.doorStatus?.R1 === 1)
-      patch['deviceInfo.run.lockLabel'] = statusWord(run.lockStatus?.R1 === 1)
-      patch['deviceInfo.run.cameraR1Label'] = statusWord(run.cameraStatus?.R1 === 1)
-      patch['deviceInfo.run.cameraR2Label'] = statusWord(run.cameraStatus?.R2 === 1)
+      patch['deviceInfo.run.doorLabel'] = statusWord(run.doorStatus && run.doorStatus.R1 === 1)
+      patch['deviceInfo.run.lockLabel'] = statusWord(run.lockStatus && run.lockStatus.R1 === 1)
+      patch['deviceInfo.run.cameraR1Label'] = statusWord(run.cameraStatus && run.cameraStatus.R1 === 1)
+      patch['deviceInfo.run.cameraR2Label'] = statusWord(run.cameraStatus && run.cameraStatus.R2 === 1)
     }
 
     if (routerInfo && (routerInfo as any).csq_level) {
