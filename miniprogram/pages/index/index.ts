@@ -276,7 +276,7 @@ Page({
   },
 
   applyBackendTemperature(info: TemperatureInfo | null) {
-    const current = info?.current_temperature as any
+    const current = info ? (info.current_temperature as any) : null
     if (!current || !this.data.deviceInfo) return
     const currentValue = this.formatTemperatureValue(current.fahrenheit, current.celsius)
     const targetValue = this.formatTemperatureValue(current.targetFahrenheit, current.targetCelsius)

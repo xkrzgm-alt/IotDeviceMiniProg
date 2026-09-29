@@ -134,6 +134,7 @@
           <text class="signal-badge signal-badge-{{signalInfo.rsrp_level || 'default'}}" wx:if="{{signalInfo.rsrp_label}}">{{signalInfo.rsrp_label}}</text>
         </text>
       </view>
+      <view class="info-row"><text class="label">{{t.rsrq}}</text><text class="value">{{signalInfo.rsrq || '-'}}</text></view>
       <view class="info-row"><text class="label">{{t.snr}}</text><text class="value">{{signalInfo.snr || '-'}}</text></view>
       <view class="info-row"><text class="label">{{t.rssi}}</text><text class="value">{{signalInfo.rssi || '-'}}</text></view>
       <view class="info-row"><text class="label">{{t.band}}</text><text class="value">{{signalInfo.band || '-'}}</text></view>

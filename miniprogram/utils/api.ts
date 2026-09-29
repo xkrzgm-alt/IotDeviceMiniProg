@@ -27,6 +27,7 @@ export interface TemperatureInfo {
 export interface SignalInfo {
   latest_signal_time: string
   rsrp: string
+  rsrq: string
   snr: string
   rssi: string
   band: string
