@@ -56,7 +56,7 @@
       <view class="card-title">{{t.deviceInfoTitle}}</view>
       <view class="info-row"><text class="label">{{t.deviceCode}}</text><text class="value">{{deviceInfo.base.code || '-'}}</text></view>
       <view class="info-row"><text class="label">{{t.deviceType}}</text><text class="value">{{deviceInfo.base.cabinetTypeName || '-'}}</text></view>
-      <view class="info-row"><text class="label">{{t.deviceStatus}}</text><text class="value {{deviceInfo.base.statusName == '已投放' ? 'status-green' : ''}}">{{deviceInfo.base.statusNameLabel || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.deviceStatus}}</text><text class="value status-{{deviceInfo.base.statusNameLevel || 'default'}}">{{deviceInfo.base.statusNameLabel || '-'}}</text></view>
       <view class="info-row"><text class="label">{{t.mainboardNo}}</text><text class="value">{{deviceInfo.base.serialNo || '-'}}</text></view>
       <view class="info-row"><text class="label">{{t.currentVersion}}</text><text class="value">{{deviceInfo.base.currentVersion || '-'}}</text></view>
       <view class="info-row"><text class="label">{{t.upgradeVersion}}</text><text class="value">{{deviceInfo.base.version || '-'}}</text></view>
@@ -68,19 +68,17 @@
     <!-- Device Operating Info Card (vendera.ai) -->
     <view class="card" wx:if="{{deviceInfo}}">
       <view class="card-title">{{t.runInfoTitle}}</view>
-      <view class="info-row"><text class="label">{{t.runStatus}}</text><text class="value {{deviceInfo.run.operateStatusName == '正常' ? 'status-green' : 'status-red'}}">{{deviceInfo.run.operateStatusNameLabel || '-'}}</text></view>
-      <view class="info-row"><text class="label">{{t.networkStatus}}</text><text class="value {{deviceInfo.run.networkStatusName == '正常' ? 'status-green' : 'status-red'}}">{{deviceInfo.run.networkStatusNameLabel || '-'}}</text></view>
-      <view class="info-row"><text class="label">{{t.powerStatus}}</text><text class="value {{deviceInfo.run.powerStatusName == '正常' ? 'status-green' : 'status-red'}}">{{deviceInfo.run.powerStatusNameLabel || '-'}}</text></view>
-      <view class="info-row"><text class="label">{{t.temperature}}</text><text class="value">{{deviceInfo.run.deviceTemperature || '-'}}</text></view>
-      <view class="info-row"><text class="label">{{t.doorSignal}}</text><text class="value {{deviceInfo.run.doorStatus.R1 === 1 ? 'status-green' : 'status-red'}}">{{deviceInfo.run.doorLabel}}</text></view>
-      <view class="info-row"><text class="label">{{t.lockSignal}}</text><text class="value {{deviceInfo.run.lockStatus.R1 === 1 ? 'status-green' : 'status-red'}}">{{deviceInfo.run.lockLabel}}</text></view>
-      <view class="info-row" wx:if="{{deviceInfo.run.cameraStatus.R1 === 1 || deviceInfo.run.cameraStatus.R1 === 0}}">
-        <text class="label">{{t.cameraR1}}</text>
-        <text class="value {{deviceInfo.run.cameraStatus.R1 === 1 ? 'status-green' : 'status-red'}}">{{deviceInfo.run.cameraR1Label}}</text>
-      </view>
-      <view class="info-row" wx:if="{{deviceInfo.run.cameraStatus.R2 === 1 || deviceInfo.run.cameraStatus.R2 === 0}}">
-        <text class="label">{{t.cameraR2}}</text>
-        <text class="value {{deviceInfo.run.cameraStatus.R2 === 1 ? 'status-green' : 'status-red'}}">{{deviceInfo.run.cameraR2Label}}</text>
+      <view class="info-row"><text class="label">{{t.runStatus}}</text><text class="value status-{{deviceInfo.run.operateStatusLevel || 'default'}}">{{deviceInfo.run.operateStatusNameLabel || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.networkStatus}}</text><text class="value status-{{deviceInfo.run.networkStatusLevel || 'default'}}">{{deviceInfo.run.networkStatusNameLabel || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.powerStatus}}</text><text class="value status-{{deviceInfo.run.powerStatusLevel || 'default'}}">{{deviceInfo.run.powerStatusNameLabel || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.currentTemperature}}</text><text class="value">{{deviceInfo.run.deviceTemperatureCurrent || deviceInfo.run.deviceTemperature || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.targetTemperature}}</text><text class="value">{{deviceInfo.run.deviceTemperatureTarget || '-'}}</text></view>
+      <view wx:for="{{deviceInfo.run.channels}}" wx:key="name" wx:for-item="channel" class="channel-section">
+        <view class="channel-title">{{channel.name == 'Left' ? t.leftChannel : t.rightChannel}}</view>
+        <view class="info-row" wx:if="{{channel.door !== undefined}}"><text class="label">{{t.channelDoor}}</text><text class="value {{channel.door === 1 ? 'status-green' : 'status-red'}}">{{channel.doorLabel}}</text></view>
+        <view class="info-row" wx:if="{{channel.lock !== undefined}}"><text class="label">{{t.channelLock}}</text><text class="value {{channel.lock === 1 ? 'status-green' : 'status-red'}}">{{channel.lockLabel}}</text></view>
+        <view class="info-row" wx:if="{{channel.camera !== undefined}}"><text class="label">{{t.channelCamera}}</text><text class="value {{channel.camera === 1 ? 'status-green' : 'status-red'}}">{{channel.cameraLabel}}</text></view>
+        <view class="info-row" wx:if="{{channel.camera2 !== undefined}}"><text class="label">{{t.channelCamera2}}</text><text class="value {{channel.camera2 === 1 ? 'status-green' : 'status-red'}}">{{channel.camera2Label}}</text></view>
       </view>
     </view>
 
@@ -174,7 +172,7 @@
       <view class="info-row"><text class="label">{{t.commercialStatus}}</text><text class="value">{{posInfo.commercial_use_status || '-'}}</text></view>
       <view class="info-row"><text class="label">{{t.preAuthAmount}}</text><text class="value">{{posInfo.pre_auth_amount || '-'}}</text></view>
       <view class="info-row"><text class="label">{{t.posStatus}}</text><text class="value status-{{posInfo.pos_status_level || 'default'}}">{{posInfo.pos_status || '-'}}</text></view>
-      <view class="info-row"><text class="label">{{t.posNetStatus}}</text><text class="value">{{posInfo.pos_net_status || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.posNetStatus}}</text><text class="value status-{{posInfo.pos_net_status_level || 'default'}}">{{posInfo.pos_net_status || '-'}}</text></view>
       <view class="info-row"><text class="label">{{t.cancelledStatus}}</text><text class="value">{{posInfo.cancelled || '-'}}</text></view>
       <view class="info-row"><text class="label">{{t.createdTime}}</text><text class="value">{{posInfo.created || '-'}}</text></view>
     </view>

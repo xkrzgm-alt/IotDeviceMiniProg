@@ -16,6 +16,14 @@ export interface RouterInfo {
   module_serial_no?: string | null
 }
 
+export interface TemperatureInfo {
+  range_hours: number
+  binding?: Record<string, any> | null
+  policy?: Record<string, any> | null
+  current_temperature?: Record<string, any> | null
+  records: Array<Record<string, any>>
+}
+
 export interface SignalInfo {
   latest_signal_time: string
   rsrp: string
@@ -58,6 +66,7 @@ export interface BackendQueryResponse {
   router_sn: string | null
   router_info: RouterInfo | null
   signal_info: SignalInfo | null
+  temperature_info: TemperatureInfo | null
   sim_info: SimInfo | null
   pos_info: PosInfo | null
 }
@@ -72,7 +81,7 @@ export function getStatusLevel(value: string | undefined | null): StatusLevel {
   if (!v || v === '-') return 'default'
 
   // Negative statuses (checked first so "inactive"/"deactivated" don't fall through to "active")
-  if (/(offline|disconnected|abnormal|inactive|stopped|deactivated|suspended|expired|blocked|cancelled|canceled|disabled|error|no signal|never connected|异常|离线|未连接|已停止|注销|已注销)/.test(v)) {
+  if (/(offline|disconnected|abnormal|inactive|deactive|stopped|deactivated|suspended|expired|blocked|cancelled|canceled|disabled|error|no signal|never connected|off|closed|异常|离线|未连接|已停止|注销|已注销)/.test(v)) {
     return 'red'
   }
 

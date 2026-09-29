@@ -5,6 +5,7 @@ import {
   classifyCsq,
   type RouterInfo,
   type SignalInfo,
+  type TemperatureInfo,
   type SimInfo,
   type PosInfo,
   type SignalLevel,
@@ -25,11 +26,80 @@ interface DeviceInfoDict {
   run: any
 }
 
+interface ChannelRow {
+  name: 'Left' | 'Right'
+  door?: number
+  lock?: number
+  camera?: number
+  camera2?: number
+  doorLabel?: string
+  lockLabel?: string
+  cameraLabel?: string
+  camera2Label?: string
+}
+
+function channelValue(source: any, name: 'Left' | 'Right'): any {
+  if (!source || typeof source !== 'object') return undefined
+  // Double-door payloads use L1/L2 for the left cabinet and R1/R2 for
+  // the right cabinet. Without L* keys this is a single cabinet: R1 is
+  // its primary signal and camera R2 is its second camera, not a side.
+  const hasExplicitLeft = Object.keys(source).some((key) => key.toUpperCase().startsWith('L'))
+  const aliases = hasExplicitLeft
+    ? name === 'Left'
+      ? ['L1', 'l1', 'Left', 'left', 'L']
+      : ['R1', 'r1', 'Right', 'right', 'R']
+    : name === 'Left'
+      ? ['R1', 'r1', 'Left', 'left', 'L', 1, '1']
+      : []
+  for (const key of aliases) {
+    if (source[key] !== undefined && source[key] !== null) return source[key]
+  }
+  return undefined
+}
+
+function secondaryCameraValue(source: any, name: 'Left' | 'Right'): any {
+  if (!source || typeof source !== 'object') return undefined
+  const hasExplicitLeft = Object.keys(source).some((key) => key.toUpperCase().startsWith('L'))
+  if (!hasExplicitLeft) return name === 'Left' ? source.R2 : undefined
+  const key = name === 'Left' ? 'L2' : 'R2'
+  return source[key]
+}
+
+function buildChannels(run: any): ChannelRow[] {
+  const rows: ChannelRow[] = []
+  for (const name of ['Left', 'Right'] as const) {
+    const row: ChannelRow = { name }
+    const sources: Array<['door' | 'lock' | 'camera', string]> = [
+      ['door', 'doorStatus'],
+      ['lock', 'lockStatus'],
+      ['camera', 'cameraStatus'],
+    ]
+    let present = false
+    for (const [field, source] of sources) {
+      const value = channelValue(run[source], name)
+      if (value !== undefined) {
+        row[field] = value
+        present = true
+      }
+      if (field === 'camera') {
+        const secondary = secondaryCameraValue(run[source], name)
+        if (secondary !== undefined) {
+          row.camera2 = secondary
+          present = true
+        }
+      }
+    }
+    if (present) rows.push(row)
+  }
+  return rows
+}
+
 Page({
   data: {
     deviceCode: '',
     routerSN: '',
     deviceInfo: null as DeviceInfoDict | null,
+    backendTemperature: null as TemperatureInfo | null,
     hasSearched: false,
     // Backend query results
     routerInfo: null as (RouterInfo & { online_status_level?: string; csq_level?: string; csq_label?: string }) | null,
@@ -74,10 +144,13 @@ Page({
       patch['deviceInfo.run.operateStatusNameLabel'] = translateStatus(run.operateStatusName)
       patch['deviceInfo.run.networkStatusNameLabel'] = translateStatus(run.networkStatusName)
       patch['deviceInfo.run.powerStatusNameLabel'] = translateStatus(run.powerStatusName)
-      patch['deviceInfo.run.doorLabel'] = statusWord(run.doorStatus && run.doorStatus.R1 === 1)
-      patch['deviceInfo.run.lockLabel'] = statusWord(run.lockStatus && run.lockStatus.R1 === 1)
-      patch['deviceInfo.run.cameraR1Label'] = statusWord(run.cameraStatus && run.cameraStatus.R1 === 1)
-      patch['deviceInfo.run.cameraR2Label'] = statusWord(run.cameraStatus && run.cameraStatus.R2 === 1)
+      const channels = (run.channels || []) as ChannelRow[]
+      channels.forEach((channel, index) => {
+        patch[`deviceInfo.run.channels[${index}].doorLabel`] = channel.door === undefined ? '-' : statusWord(channel.door === 1)
+        patch[`deviceInfo.run.channels[${index}].lockLabel`] = channel.lock === undefined ? '-' : statusWord(channel.lock === 1)
+        patch[`deviceInfo.run.channels[${index}].cameraLabel`] = channel.camera === undefined ? '-' : statusWord(channel.camera === 1)
+        patch[`deviceInfo.run.channels[${index}].camera2Label`] = channel.camera2 === undefined ? '-' : statusWord(channel.camera2 === 1)
+      })
     }
 
     if (routerInfo && (routerInfo as any).csq_level) {
@@ -99,6 +172,7 @@ Page({
       deviceCode: '',
       routerSN: '',
       deviceInfo: null,
+      backendTemperature: null,
       routerInfo: null,
       signalInfo: null,
       simInfo: null,
@@ -174,14 +248,42 @@ Page({
     )
 
     if (runData.code === '200') {
+      const runInfo = {
+        ...runData.data,
+        channels: buildChannels(runData.data),
+        operateStatusLevel: getStatusLevel(runData.data.operateStatusName),
+        networkStatusLevel: getStatusLevel(runData.data.networkStatusName),
+        powerStatusLevel: getStatusLevel(runData.data.powerStatusName),
+      }
+      baseInfo.statusNameLevel = getStatusLevel(baseInfo.statusName)
       this.setData({
         deviceInfo: {
           base: baseInfo,
-          run: runData.data,
+          run: runInfo,
         },
       })
       this.applyLocalizedFields()
     }
+  },
+
+  formatTemperatureValue(fahrenheit: any, celsius: any): string | null {
+    if (fahrenheit !== undefined && fahrenheit !== null && celsius !== undefined && celsius !== null) {
+      return `${Number(fahrenheit).toFixed(1)} °F (${Number(celsius).toFixed(1)} °C)`
+    }
+    if (fahrenheit !== undefined && fahrenheit !== null) return `${fahrenheit} °F`
+    if (celsius !== undefined && celsius !== null) return `${celsius} °C`
+    return null
+  },
+
+  applyBackendTemperature(info: TemperatureInfo | null) {
+    const current = info?.current_temperature as any
+    if (!current || !this.data.deviceInfo) return
+    const currentValue = this.formatTemperatureValue(current.fahrenheit, current.celsius)
+    const targetValue = this.formatTemperatureValue(current.targetFahrenheit, current.targetCelsius)
+    const patch: Record<string, string> = {}
+    if (currentValue) patch['deviceInfo.run.deviceTemperatureCurrent'] = currentValue
+    if (targetValue) patch['deviceInfo.run.deviceTemperatureTarget'] = targetValue
+    if (Object.keys(patch).length) this.setData(patch)
   },
 
   // ---- Backend query ----
@@ -195,6 +297,7 @@ Page({
 
       let routerInfo = res.router_info
       let signalInfo = res.signal_info
+      let temperatureInfo = res.temperature_info
       let simInfo = res.sim_info
       let posInfo = res.pos_info
 
@@ -222,6 +325,7 @@ Page({
       }
       if (posInfo) {
         ;(posInfo as any).pos_status_level = getStatusLevel(posInfo.pos_status)
+        ;(posInfo as any).pos_net_status_level = getStatusLevel(posInfo.pos_net_status)
       }
 
       this.setData({
@@ -230,6 +334,7 @@ Page({
         simInfo: simInfo as any,
         posInfo: posInfo as any,
       })
+      this.applyBackendTemperature(temperatureInfo)
 
       return res.device_id
     } catch (err) {
@@ -283,6 +388,8 @@ Page({
       venderaPromise,
       backendPromise,
     ])
+    // Direct vendera data may finish after the backend; retain dash temperature.
+    this.applyBackendTemperature(this.data.backendTemperature)
 
     // If backend resolved a device_id and user didn't provide one, fetch vendera.ai info
     if (resolvedDeviceId && !deviceCode) {
