@@ -55,7 +55,7 @@
     <view class="card" wx:if="{{deviceInfo}}">
       <view class="card-title">{{t.deviceInfoTitle}}</view>
       <view class="info-row"><text class="label">{{t.deviceCode}}</text><text class="value">{{deviceInfo.base.code || '-'}}</text></view>
-      <view class="info-row"><text class="label">{{t.deviceType}}</text><text class="value">{{deviceInfo.base.cabinetTypeName || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.deviceType}}</text><text class="value">{{deviceInfo.base.cabinetTypeNameLabel || deviceInfo.base.cabinetTypeName || '-'}}</text></view>
       <view class="info-row"><text class="label">{{t.deviceStatus}}</text><text class="value status-{{deviceInfo.base.statusNameLevel || 'default'}}">{{deviceInfo.base.statusNameLabel || '-'}}</text></view>
       <view class="info-row"><text class="label">{{t.mainboardNo}}</text><text class="value">{{deviceInfo.base.serialNo || '-'}}</text></view>
       <view class="info-row"><text class="label">{{t.currentVersion}}</text><text class="value">{{deviceInfo.base.currentVersion || '-'}}</text></view>
@@ -88,7 +88,7 @@
       <view class="info-row"><text class="label">{{t.routerSN}}</text><text class="value">{{routerInfo.router_sn || '-'}}</text></view>
       <view class="info-row">
         <text class="label">{{t.onlineStatus}}</text>
-        <text class="value status-{{routerInfo.online_status_level || 'default'}}">{{routerInfo.online_status || '-'}}</text>
+        <text class="value status-{{routerInfo.online_status_level || 'default'}}">{{routerInfo.online_status_label || routerInfo.online_status || '-'}}</text>
       </view>
       <view class="info-row" wx:if="{{routerInfo.last_active_time}}">
         <text class="label">{{t.lastActiveTime}}</text>
@@ -104,7 +104,7 @@
       </view>
       <view class="info-row" wx:if="{{routerInfo.sim_carrier}}">
         <text class="label">{{t.simCarrier}}</text>
-        <text class="value">{{routerInfo.sim_carrier}}</text>
+        <text class="value">{{routerInfo.sim_carrier_label || routerInfo.sim_carrier}}</text>
       </view>
       <view class="info-row" wx:if="{{routerInfo.module_serial_no}}">
         <text class="label">{{t.moduleSerialNo}}</text>
@@ -146,7 +146,7 @@
       <view class="info-row"><text class="label">{{t.deviceName}}</text><text class="value">{{simInfo.device_name || '-'}}</text></view>
       <view class="info-row">
         <text class="label">{{t.simStatus}}</text>
-        <text class="value status-{{simInfo.sim_status_level || 'default'}}">{{simInfo.sim_status || '-'}}</text>
+        <text class="value status-{{simInfo.sim_status_level || 'default'}}">{{simInfo.sim_status_label || simInfo.sim_status || '-'}}</text>
       </view>
       <view class="info-row"><text class="label">{{t.iccid}}</text><text class="value">{{simInfo.iccid || '-'}}</text></view>
       <view class="info-row"><text class="label">{{t.imsi}}</text><text class="value">{{simInfo.imsi || '-'}}</text></view>
@@ -158,7 +158,7 @@
       <view class="info-row"><text class="label">{{t.sessionEnd}}</text><text class="value">{{simInfo.session_end_time || '-'}}</text></view>
       <view class="info-row">
         <text class="label">{{t.sessionStatus}}</text>
-        <text class="value status-{{simInfo.session_active_level || 'default'}}">{{simInfo.session_active || '-'}}</text>
+        <text class="value status-{{simInfo.session_active_level || 'default'}}">{{simInfo.session_active_label || simInfo.session_active || '-'}}</text>
       </view>
     </view>
 
@@ -170,11 +170,11 @@
       <view class="info-row"><text class="label">{{t.merchantId}}</text><text class="value">{{posInfo.merchant_id || '-'}}</text></view>
       <view class="info-row"><text class="label">{{t.appVersion}}</text><text class="value">{{posInfo.app_version || '-'}}</text></view>
       <view class="info-row"><text class="label">{{t.linkedDevice}}</text><text class="value">{{posInfo.machine_id || '-'}}</text></view>
-      <view class="info-row"><text class="label">{{t.commercialStatus}}</text><text class="value">{{posInfo.commercial_use_status || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.commercialStatus}}</text><text class="value">{{posInfo.commercial_use_status_label || posInfo.commercial_use_status || '-'}}</text></view>
       <view class="info-row"><text class="label">{{t.preAuthAmount}}</text><text class="value">{{posInfo.pre_auth_amount || '-'}}</text></view>
-      <view class="info-row"><text class="label">{{t.posStatus}}</text><text class="value status-{{posInfo.pos_status_level || 'default'}}">{{posInfo.pos_status || '-'}}</text></view>
-      <view class="info-row"><text class="label">{{t.posNetStatus}}</text><text class="value status-{{posInfo.pos_net_status_level || 'default'}}">{{posInfo.pos_net_status || '-'}}</text></view>
-      <view class="info-row"><text class="label">{{t.cancelledStatus}}</text><text class="value">{{posInfo.cancelled || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.posStatus}}</text><text class="value status-{{posInfo.pos_status_level || 'default'}}">{{posInfo.pos_status_label || posInfo.pos_status || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.posNetStatus}}</text><text class="value status-{{posInfo.pos_net_status_level || 'default'}}">{{posInfo.pos_net_status_label || posInfo.pos_net_status || '-'}}</text></view>
+      <view class="info-row"><text class="label">{{t.cancelledStatus}}</text><text class="value">{{posInfo.cancelled_label || posInfo.cancelled || '-'}}</text></view>
       <view class="info-row"><text class="label">{{t.createdTime}}</text><text class="value">{{posInfo.created || '-'}}</text></view>
     </view>
   </view>

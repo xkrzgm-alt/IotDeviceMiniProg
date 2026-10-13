@@ -219,21 +219,77 @@ export function signalLabel(level: SignalLevel): string {
   return SIGNAL_LABELS[level][getLocale()]
 }
 
-const STATUS_TRANSLATIONS: Record<string, string> = {
+// Values returned by vendera.ai and the backend are not localized. Keep their
+// original value for Chinese, and provide English labels for every known
+// Chinese value displayed by the result cards.
+const API_VALUE_TRANSLATIONS: Record<string, string> = {
   已投放: 'Deployed',
   未投放: 'Not Deployed',
+  库存中: 'In Stock',
+  已生产: 'Produced',
+  生产测试中: 'Production Testing',
+  未生产: 'Not Produced',
   正常: 'Normal',
   异常: 'Abnormal',
   在线: 'Online',
   离线: 'Offline',
+  已连接: 'Connected',
+  未连接: 'Disconnected',
+  连接: 'Connected',
+  断开: 'Disconnected',
+  未知: 'Unknown',
+  从未连接: 'Never Connected',
+  运行中: 'Running',
+  已停止: 'Stopped',
+  停止: 'Stopped',
+  运行: 'Running',
+  网络正常: 'Network Normal',
+  网络异常: 'Network Abnormal',
+  网络已连接: 'Network Connected',
+  网络未连接: 'Network Disconnected',
+  供电正常: 'Power Normal',
+  供电异常: 'Power Abnormal',
+  内存正常: 'Memory Normal',
+  内存异常: 'Memory Abnormal',
+  已激活: 'Activated',
+  未激活: 'Not Activated',
+  待激活: 'Pending Activation',
+  已启用: 'Enabled',
+  未启用: 'Disabled',
+  启用: 'Enabled',
+  禁用: 'Disabled',
+  已注销: 'Cancelled',
+  未注销: 'Not Cancelled',
+  是: 'Yes',
+  否: 'No',
+  商用: 'Commercial',
+  非商用: 'Non-commercial',
+  智能柜: 'Smart Cabinet',
+  售货机: 'Vending Machine',
+  智能售卖柜: 'Smart Vending Cabinet',
+  格子柜: 'Locker Cabinet',
+  单门柜: 'Single-door Cabinet',
+  双门柜: 'Double-door Cabinet',
+  四门柜: 'Four-door Cabinet',
+  主机柜: 'Main Cabinet',
+  副机柜: 'Sub Cabinet',
+  冷藏柜: 'Refrigerated Cabinet',
+  冷冻柜: 'Freezer Cabinet',
+  常温柜: 'Ambient Cabinet',
+  中国移动: 'China Mobile',
+  中国联通: 'China Unicom',
+  中国电信: 'China Telecom',
 }
 
-export function translateStatus(value: string | null | undefined): string {
+export function translateApiValue(value: string | null | undefined): string {
   if (!value) return ''
   if (getLocale() === 'zh') return value
-  const translated = STATUS_TRANSLATIONS[value]
+  const normalized = value.trim()
+  const translated = API_VALUE_TRANSLATIONS[normalized]
   return translated !== undefined ? translated : value
 }
+
+export const translateStatus = translateApiValue
 
 export function statusWord(ok: boolean): string {
   return getLocale() === 'en' ? (ok ? 'Normal' : 'Abnormal') : ok ? '正常' : '异常'

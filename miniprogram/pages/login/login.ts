@@ -8,7 +8,7 @@ import {
 
 Page({
   data: {
-    username: 'terry',
+    username: '',
     password: '',
     t: {} as Record<string, string>,
     locale: 'en' as Locale,

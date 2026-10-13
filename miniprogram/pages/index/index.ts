@@ -16,7 +16,7 @@ import {
   getDict,
   t,
   signalLabel,
-  translateStatus,
+  translateApiValue,
   statusWord,
   type Locale,
 } from '../../utils/i18n'
@@ -134,16 +134,17 @@ Page({
   },
 
   applyLocalizedFields() {
-    const { deviceInfo, routerInfo } = this.data
+    const { deviceInfo, routerInfo, signalInfo, simInfo, posInfo } = this.data
     const patch: Record<string, any> = {}
 
     if (deviceInfo) {
       const base = deviceInfo.base || {}
       const run = deviceInfo.run || {}
-      patch['deviceInfo.base.statusNameLabel'] = translateStatus(base.statusName)
-      patch['deviceInfo.run.operateStatusNameLabel'] = translateStatus(run.operateStatusName)
-      patch['deviceInfo.run.networkStatusNameLabel'] = translateStatus(run.networkStatusName)
-      patch['deviceInfo.run.powerStatusNameLabel'] = translateStatus(run.powerStatusName)
+      patch['deviceInfo.base.cabinetTypeNameLabel'] = translateApiValue(base.cabinetTypeName)
+      patch['deviceInfo.base.statusNameLabel'] = translateApiValue(base.statusName)
+      patch['deviceInfo.run.operateStatusNameLabel'] = translateApiValue(run.operateStatusName)
+      patch['deviceInfo.run.networkStatusNameLabel'] = translateApiValue(run.networkStatusName)
+      patch['deviceInfo.run.powerStatusNameLabel'] = translateApiValue(run.powerStatusName)
       const channels = (run.channels || []) as ChannelRow[]
       channels.forEach((channel, index) => {
         patch[`deviceInfo.run.channels[${index}].doorLabel`] = channel.door === undefined ? '-' : statusWord(channel.door === 1)
@@ -153,8 +154,28 @@ Page({
       })
     }
 
-    if (routerInfo && (routerInfo as any).csq_level) {
-      patch['routerInfo.csq_label'] = signalLabel((routerInfo as any).csq_level as SignalLevel)
+    if (routerInfo) {
+      patch['routerInfo.online_status_label'] = translateApiValue(routerInfo.online_status)
+      patch['routerInfo.sim_carrier_label'] = translateApiValue(routerInfo.sim_carrier)
+      if ((routerInfo as any).csq_level) {
+        patch['routerInfo.csq_label'] = signalLabel((routerInfo as any).csq_level as SignalLevel)
+      }
+    }
+
+    if (signalInfo && (signalInfo as any).rsrp_level) {
+      patch['signalInfo.rsrp_label'] = signalLabel((signalInfo as any).rsrp_level as SignalLevel)
+    }
+
+    if (simInfo) {
+      patch['simInfo.sim_status_label'] = translateApiValue(simInfo.sim_status)
+      patch['simInfo.session_active_label'] = translateApiValue(simInfo.session_active)
+    }
+
+    if (posInfo) {
+      patch['posInfo.commercial_use_status_label'] = translateApiValue(posInfo.commercial_use_status)
+      patch['posInfo.pos_status_label'] = translateApiValue(posInfo.pos_status)
+      patch['posInfo.pos_net_status_label'] = translateApiValue(posInfo.pos_net_status)
+      patch['posInfo.cancelled_label'] = translateApiValue(posInfo.cancelled)
     }
 
     if (Object.keys(patch).length) {
@@ -334,6 +355,7 @@ Page({
         simInfo: simInfo as any,
         posInfo: posInfo as any,
       })
+      this.applyLocalizedFields()
       this.applyBackendTemperature(temperatureInfo)
 
       return res.device_id
