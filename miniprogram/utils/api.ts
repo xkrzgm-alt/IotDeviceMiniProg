@@ -135,15 +135,22 @@ export function queryBackend(params: {
     wx.request({
       url: `${BACKEND_BASE}/query`,
       method: 'POST',
-      header: { 'Content-Type': 'application/json' },
+      header: {
+        'Content-Type': 'application/json',
+        'Octopus-Token': wx.getStorageSync('octopus_token') || '',
+      },
       data: params,
       success: (
         res: WechatMiniprogram.RequestSuccessCallbackResult<BackendQueryResponse>
       ) => {
         if (res.statusCode === 200 && res.data) {
           resolve(res.data)
+        } else if (res.statusCode === 401) {
+          wx.removeStorageSync('octopus_token')
+          wx.redirectTo({ url: '/pages/login/login' })
+          reject(new Error('Authentication expired'))
         } else {
-          reject(res.data || { error: `HTTP ${res.statusCode}` })
+          reject(new Error(`Backend HTTP ${res.statusCode}`))
         }
       },
       fail: (err) => {

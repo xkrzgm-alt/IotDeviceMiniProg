@@ -17,7 +17,7 @@ Two-path parallel query (`Promise.all` in `pages/index/index.ts`):
 - On 401: clear token → toast → redirect to login
 
 **Path B — IoTdeviceInfo backend** (server credentials, no miniprogram auth)
-- `POST http://118.31.49.14/api/query` → router, signal, SIM, POS
+- `POST https://venderaiot.top/api/query` with the signed-in user's `Octopus-Token` → router, signal, SIM, POS
 - If backend resolves a `device_id` from router SN, follow-up Path A backfills device card
 
 ## Pages
@@ -39,7 +39,7 @@ No tabBar. Flow: `login` → `redirectTo /index`; `/index` redirects back if no 
 
 ## Backend URL
 
-Hardcoded: `http://118.31.49.14/api` in `utils/api.ts`. Update when backend moves.
+Hardcoded: `https://venderaiot.top/api` in `utils/api.ts`. Update when backend moves. Backend returns 401 for invalid/expired Octopus tokens; never embed a shared server key in the Mini Program.
 
 ## Notes
 
